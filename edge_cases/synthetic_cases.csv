@@ -1,0 +1,17 @@
+annotation_id,sample_id,width,height,source_class,iscrowd,x,y,w,h,case_tag,exp_status,exp_target_class,exp_ignore,exp_x1,exp_y1,exp_x2,exp_y2,exp_note
+syn-ann-01,syn-01,640,480,car,0,600.0,200.0,60.0,40.0,vuot-bien,converted,car,false,600,200,640,240,Box vượt biên phải: cắt về mép ảnh (G1)
+syn-ann-02,syn-02,640,480,person,0,-5.5,100.2,30.0,80.0,toa-do-am,converted,person,false,0,100,25,181,Tọa độ âm: cắt về 0 và làm tròn ra ngoài
+syn-ann-03,syn-02,640,480,car,0,650.0,10.0,20.0,20.0,ngoai-anh,blocked,,false,,,,,Box nằm hoàn toàn ngoài ảnh (G7)
+syn-ann-04,syn-03,640,480,person,0,100.0,100.0,0.0,50.0,box-rong,blocked,,false,,,,,Box rộng 0 px (G7)
+syn-ann-05,syn-03,640,480,car,0,10.4,20.6,20.2,30.1,toa-do-le,converted,car,false,10,20,31,51,Tọa độ thực: làm tròn ra ngoài
+syn-ann-06,syn-03,640,480,person,0,300.0,300.0,4.0,6.0,nho,converted,person,true,300,300,304,306,Cao 6 px dưới 10 px nên ignore (G3)
+syn-ann-07,syn-04,640,480,motorcycle,0,200.0,250.0,120.0,100.0,nguoi-lai,converted,cyclist,false,200,170,320,350,Xe máy có người lái: box hợp xe và người (G4)
+syn-ann-08,syn-04,640,480,person,0,220.0,170.0,70.0,150.0,nguoi-lai,blocked,,false,,,,,Người lái đã gộp vào cyclist syn-ann-07 (G4)
+syn-ann-09,syn-05,640,480,bicycle,0,100.0,300.0,100.0,60.0,dung-canh-xe,blocked,,false,,,,,Kịch bản: xe đạp đỗ không người (G8)
+syn-ann-10,syn-05,640,480,person,0,185.0,200.0,50.0,150.0,dung-canh-xe,converted,person,false,185,200,235,350,Kịch bản: người đứng cạnh xe đạp đỗ vẫn là person (G5)
+syn-ann-11,syn-06,640,480,person,1,0.0,50.0,200.0,100.0,crowd,converted,person,true,0,50,200,150,Đám đông giữ làm vùng ignore (G2)
+syn-ann-12,syn-07,640,480,bus,0,10.0,10.0,100.0,80.0,xe-buyt,blocked,,false,,,,,Xe buýt ngoài phạm vi v1 (G8)
+syn-ann-13,syn-08,640,480,motorcycle,0,300.0,300.0,100.0,80.0,cho-hai-nguoi,converted,cyclist,false,300,200,405,380,Xe máy chở hai người: box hợp xe và cả hai người (G4)
+syn-ann-14,syn-08,640,480,person,0,310.0,200.0,50.0,150.0,cho-hai-nguoi,blocked,,false,,,,,Người lái đã gộp vào cyclist syn-ann-13 (G4)
+syn-ann-15,syn-08,640,480,person,0,350.0,210.0,55.0,140.0,cho-hai-nguoi,blocked,,false,,,,,Người ngồi sau đã gộp vào cyclist syn-ann-13 (G4)
+syn-ann-16,syn-07,640,480,car,0,0.0,400.0,120.0,80.0,sat-mep,converted,car,false,0,400,120,480,Box chạm hai mép ảnh vẫn hợp lệ (G1)

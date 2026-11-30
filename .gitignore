@@ -1,0 +1,6 @@
+# Dữ liệu gốc và file tạm: không commit (chỉ chia sẻ dữ liệu gốc khi có quyền)
+data/
+work/
+__pycache__/
+.pytest_cache/
+.venv/
