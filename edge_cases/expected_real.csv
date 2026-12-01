@@ -1,0 +1,29 @@
+annotation_id,sample_id,case_tag,source_class,iscrowd,width,height,src_x1,src_y1,src_x2,src_y2,review_image,exp_status,exp_target_class,exp_ignore,exp_x1,exp_y1,exp_x2,exp_y2,exp_note
+ann-900300255917,coco-000000255917,crowd,car,1,640,427,59.0,253.0,311.0,337.0,work/review/ann-900300255917.jpg,converted,car,true,59,253,311,337,"dam dong o to phia xa, giu lam ignore (G2)"
+ann-900100450399,coco-000000450399,crowd,person,1,640,480,227.0,62.0,256.0,114.0,work/review/ann-900100450399.jpg,converted,person,true,227,62,256,114,"nhom nguoi phia sau bi che, khong tach duoc (G2)"
+ann-900100504000,coco-000000504000,crowd,person,1,640,243,502.0,119.0,609.0,188.0,work/review/ann-900100504000.jpg,converted,person,true,502,119,609,188,"dam dong khach sau hang rao, bi canh may bay che (G2)"
+ann-900100182923,coco-000000182923,crowd,person,1,375,500,1.0,0.0,374.0,249.0,work/review/ann-900100182923.jpg,converted,person,true,1,0,374,249,"khan gia tren khan dai, khong tach duoc (G2)"
+ann-1236007,coco-000000184324,nguoi-xe2banh,person,0,640,425,438.5,248.9,455.8,305.5,work/review/ann-1236007.jpg,converted,person,true,439,249,456,306,"nguoi di bo dung sau xe dap dang do, khong lai xe (G5)"
+ann-201781,coco-000000065350,nguoi-xe2banh,person,0,640,427,221.5,41.3,409.5,261.6,work/review/ann-201781.jpg,converted,person,false,221,41,410,262,"nguoi truot van, xe dap dung o phia sau hang rao (G5)"
+ann-196147,coco-000000394199,nguoi-xe2banh,person,0,640,480,328.6,35.7,640.0,480.0,work/review/ann-196147.jpg,review,,false,329,36,640,480,"selfie sat xe may, khong thay hong/chan nen khong ro co ngoi tren xe khong (G5)"
+ann-190818,coco-000000050145,nguoi-xe2banh,person,0,480,320,203.9,91.9,379.3,319.7,work/review/ann-190818.jpg,converted,person,false,204,92,379,320,"dung canh, tay giu xe dap, khong ngoi tren xe (G5)"
+ann-1767412,coco-000000065350,xe-2-banh,bicycle,0,640,427,464.2,0.0,596.1,94.3,work/review/ann-1767412.jpg,blocked,,false,,,,,"xe dap dung sau hang rao, khong ai ngoi; nguoi truot van chi chong box do goc chup (G8)"
+ann-128370,coco-000000184324,xe-2-banh,bicycle,0,640,425,455.2,303.6,533.2,358.9,work/review/ann-128370.jpg,blocked,,false,,,,,"xe dap dang do tren via he, khong nguoi (G8)"
+ann-267019,coco-000000184324,xe-2-banh,bicycle,0,640,425,458.2,271.9,481.5,312.3,work/review/ann-267019.jpg,blocked,,false,,,,,"xe dap dang do, khong nguoi (G8)"
+ann-1335681,coco-000000065350,xe-2-banh,bicycle,0,640,427,286.1,23.4,347.6,85.6,work/review/ann-1335681.jpg,blocked,,false,,,,,"xe dap dung sau hang rao, nguoi truot van chi chong box do goc chup (G8)"
+ann-1689233,coco-000000184324,sat-mep,person,0,640,425,9.5,319.8,104.8,425.0,work/review/ann-1689233.jpg,converted,person,false,10,320,105,425,"nguoi bi mep duoi anh cat, box dung o mep (G1)"
+ann-1763729,coco-000000562818,sat-mep,person,0,640,480,632.1,282.7,639.8,301.9,work/review/ann-1763729.jpg,converted,person,false,632,283,640,302,"ghi chú chi con mot manh nguoi o mep phai, box dung o mep (G1)"
+ann-1327667,coco-000000182923,sat-mep,person,0,375,500,0.5,82.4,71.6,210.6,work/review/ann-1327667.jpg,converted,person,false,0,82,72,211,"khan gia bi mep trai cat, box dung o mep (G1)"
+ann-546200,coco-000000004134,sat-mep,person,0,640,425,0.0,110.5,70.7,270.0,work/review/ann-546200.jpg,converted,person,false,0,110,71,270,nguoi phia sau bi mep trai cat va bi che mot phan (G1)
+ann-224396,coco-000000496597,nho,person,0,640,480,373.6,290.5,380.8,297.8,work/review/ann-224396.jpg,converted,person,true,374,291,381,298,"nguoi tren thuyen o xa, qua nho (G3)"
+ann-2207928,coco-000000562818,nho,person,0,640,480,468.7,237.9,470.1,240.8,work/review/ann-2207928.jpg,converted,person,true,469,238,470,241,"nguoi truot tuyet o xa, qua nho (G3)"
+ann-497052,coco-000000562818,nho,person,0,640,480,548.8,218.6,553.7,227.8,work/review/ann-497052.jpg,converted,person,true,549,219,554,228,"nguoi truot tuyet o xa, qua nho (G3)"
+ann-1681505,coco-000000255917,nho,person,0,640,427,352.9,331.9,358.3,338.4,work/review/ann-1681505.jpg,converted,person,true,353,332,358,338,nguoi o trong xe qua nho (G3)
+ann-1371592,coco-000000477227,xe-tai,truck,0,640,427,27.7,149.0,57.9,160.6,work/review/ann-1371592.jpg,review,,false,28,149,58,161,"xe tai o rat xa ben cang, khong phan biet duoc pickup hay xe tai nang (G6)"
+ann-396321,coco-000000184324,xe-tai,truck,0,640,425,118.4,206.3,157.8,258.3,work/review/ann-396321.jpg,blocked,,false,,,,,xe tai thung lon (G6)
+ann-1369721,coco-000000477227,xe-tai,truck,0,640,427,500.6,152.3,530.3,170.9,work/review/ann-1369721.jpg,blocked,,false,,,,,"xe tai trang co thung hang tren cang, khong phai pickup (G6)"
+ann-2052814,coco-000000255917,xe-tai,truck,0,640,427,166.1,290.0,200.3,321.0,work/review/ann-2052814.jpg,converted,car,true,166,290,200,321,pickup co o to con trong dong xe (G6)
+ann-1794201,coco-000000015440,xe-buyt,bus,0,404,640,192.3,182.7,262.2,260.8,work/review/ann-1794201.jpg,blocked,,false,,,,,xe buyt ngoai pham vi v1 (G8)
+ann-166585,coco-000000280710,xe-buyt,bus,0,640,480,158.3,204.5,498.7,355.2,work/review/ann-166585.jpg,blocked,,false,,,,,"xe buyt hai tang du lich, ngoai pham vi v1 (G8)"
+ann-1365301,coco-000000280710,xe-buyt,bus,0,640,480,495.9,261.6,531.7,335.9,work/review/ann-1365301.jpg,blocked,,false,,,,,"xe buyt phia sau bi che gan het, ngoai pham vi v1 (G8)"
+ann-366097,coco-000000203294,xe-buyt,bus,0,640,480,149.9,110.3,540.4,343.3,work/review/ann-366097.jpg,blocked,,false,,,,,"xe buyt coach, ngoai pham vi v1 (G8)"
