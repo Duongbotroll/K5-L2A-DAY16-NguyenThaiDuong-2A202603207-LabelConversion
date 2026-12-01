@@ -1,6 +1,6 @@
 # Day 16 · Đề E · Chuyển nhãn từ nguồn ngoài
 
-**Học viên:** Nguyễn Thái Dương · 2A202603207 · lớp L2A · **làm cá nhân** (đã được Lab Coach đồng ý)
+**Học viên:** Nguyễn Thái Dương · 2A202603207 · lớp L2A · **làm cá nhân** 
 **Bài toán:** chuyển nhãn box của COCO 2017 sang guideline đích tự định nghĩa `DAY16-TARGET v1` (`person`, `cyclist`, `car`). So sánh cách **chỉ đổi tên lớp** (baseline) với cách **ánh xạ theo guideline** (proposed). Đánh giá cả hình học box lẫn ý nghĩa nhãn.
 
 | Thành phần | Vị trí |
@@ -33,7 +33,7 @@
 **Tài liệu đã đọc.**
 - Lin và cộng sự, *Microsoft COCO: Common Objects in Context*, ECCV 2014, cùng trang mô tả định dạng dữ liệu COCO ([R19], [R25]). Box COCO là `[x, y, w, h]` số thực; `iscrowd=1` đánh dấu một nhóm đối tượng không tách được, và công cụ đánh giá của COCO bỏ qua vùng này thay vì tính là nền. Đây là căn cứ cho quy tắc G2.
 - KITTI object devkit ([R13]): lớp `Cyclist` là người đi xe đạp kèm xe; vùng `DontCare` là vùng không gán nhãn, không tính là nền. Đây là căn cứ cho G4 và cách giữ vùng ignore.
-- Tài liệu định dạng của CVAT ([R23], [R28]), dùng để xuất nhãn đích dạng COCO 1.0 và nhập thử.
+- Tài liệu định dạng của CVAT ([R23], [R28]), dùng làm căn cứ để xuất nhãn đích dạng COCO 1.0 (`outputs/proposed_coco.json`).
 - Slide Day 16 trang 32–34: đổi tọa độ và đổi tên lớp là hai việc khác nhau; cần kiểm tra cấu trúc, hình học, ý nghĩa và kiểm bằng mắt; không biến vùng chưa gán nhãn thành nền.
 
 **Lý do chọn phương pháp.** Bài toán là quy tắc nghiệp vụ, không phải học máy. Vì vậy proposed là bộ quy tắc tất định, có phiên bản và có lý do cho từng quyết định. Phần duy nhất mang tính suy đoán là quy tắc hình học nhận người lái, và nó được đo riêng bằng ca biên và ablation.
@@ -90,7 +90,90 @@ python scripts/07_validate_submission.py              # tự kiểm bài nộp t
 - **Kết quả kỳ vọng** là nhãn đúng theo guideline mà người xem xác định từ ảnh. `review` chỉ dùng khi chính người xem cũng không kết luận được. Ca lệch được tách làm hai loại: *chuyển sang review* (an toàn, tốn công người xem) và *ra nhãn sai* (nguy hiểm hơn).
 
 <!-- AUTO-RESULTS:START -->
-_(Chưa chạy. `scripts/05_evaluate.py` sẽ tự điền phần này.)_
+Lô đầu vào: **515 nhãn nguồn** (100 ảnh COCO + ca tự tạo). Ca biên có kết quả kỳ vọng: **28 ca thật + 16 ca tự tạo**. Đơn vị đếm: nhãn (annotation). Dung sai tọa độ ±1 px.
+
+**Trạng thái chuyển nhãn**
+
+| Cách | converted | trong đó ignore | blocked | review | Tổng |
+| --- | --- | --- | --- | --- | --- |
+| Baseline (chỉ đổi tên lớp) | 515 | 0 | 0 | 0 | 515 |
+| Proposed (guideline v1) | 460 | 23 | 38 | 17 | 515 |
+
+**Lớp đích sau khi chuyển (converted)**
+
+| Cách | person | cyclist | car | khác |
+| --- | --- | --- | --- | --- |
+| Baseline | 399 | 17 | 99 | 0 |
+| Proposed | 387 | 5 | 68 | 0 |
+
+**Lỗi box (kiểm tra hình học trên mọi dòng)**
+
+| Cách | Số dòng lỗi | box_rong | ngoai_bien_anh |
+| --- | --- | --- | --- |
+| Baseline | 4/515 (0.8%) | 1 | 3 |
+| Proposed | 0/515 (0.0%) | 0 | 0 |
+
+**Tỷ lệ ca biên khớp kết quả kỳ vọng**
+
+| Loại ca | Baseline | Proposed |
+| --- | --- | --- |
+| box-rong | 0/1 (0.0%) | 1/1 (100.0%) |
+| cho-hai-nguoi | 0/3 (0.0%) | 3/3 (100.0%) |
+| crowd | 0/5 (0.0%) | 5/5 (100.0%) |
+| dung-canh-xe | 1/2 (50.0%) | 1/2 (50.0%) |
+| ngoai-anh | 0/1 (0.0%) | 1/1 (100.0%) |
+| nguoi-lai | 0/2 (0.0%) | 2/2 (100.0%) |
+| nguoi-xe2banh | 2/4 (50.0%) | 1/4 (25.0%) |
+| nho | 0/5 (0.0%) | 4/5 (80.0%) |
+| sat-mep | 5/5 (100.0%) | 5/5 (100.0%) |
+| toa-do-am | 0/1 (0.0%) | 1/1 (100.0%) |
+| toa-do-le | 1/1 (100.0%) | 1/1 (100.0%) |
+| vuot-bien | 0/1 (0.0%) | 1/1 (100.0%) |
+| xe-2-banh | 0/4 (0.0%) | 4/4 (100.0%) |
+| xe-buyt | 0/5 (0.0%) | 5/5 (100.0%) |
+| xe-tai | 0/4 (0.0%) | 1/4 (25.0%) |
+| **Tổng** | **9/44 (20.5%)** | **36/44 (81.8%)** |
+| Lệch do chuyển sang review (để người xem) | 0 | 5 |
+| Lệch do ra nhãn sai | 35 | 3 |
+
+Chênh lệch: +61.4 điểm phần trăm (proposed − baseline).
+
+**Ablation – bỏ từng quy tắc của proposed (thử thách bổ sung)**
+
+| Cấu hình | Ca biên khớp |
+| --- | --- |
+| full | 36/44 (81.8%) |
+| without_clip | 34/44 (77.3%) |
+| without_crowd | 31/44 (70.5%) |
+| without_tiny | 32/44 (72.7%) |
+| without_rider | 28/44 (63.6%) |
+| without_truck_bus | 30/44 (68.2%) |
+
+**Kiểm tra hai chiều** (xyxy → COCO → xyxy; xyxy → YOLO → xyxy): 477 box, lỗi COCO 0, lỗi YOLO >1px 0.
+
+**Các ca proposed lệch kỳ vọng** (dùng cho phần phân tích lỗi)
+
+- [SAI] `ann-190818` (nguoi-xe2banh, coco-000000050145): status: blocked ≠ converted; target_class: ∅ ≠ person; thiếu box
+- [chuyển review] `ann-201781` (nguoi-xe2banh, coco-000000065350): status: review ≠ converted; target_class: ∅ ≠ person
+- [chuyển review] `ann-396321` (xe-tai, coco-000000184324): status: review ≠ blocked; có box nhưng kỳ vọng không có box
+- [SAI] `ann-1236007` (nguoi-xe2banh, coco-000000184324): ignore: false ≠ true
+- [chuyển review] `ann-2052814` (xe-tai, coco-000000255917): status: review ≠ converted; target_class: ∅ ≠ car; ignore: false ≠ true
+- [chuyển review] `ann-1369721` (xe-tai, coco-000000477227): status: review ≠ blocked; có box nhưng kỳ vọng không có box
+- [SAI] `ann-497052` (nho, coco-000000562818): ignore: false ≠ true
+- [chuyển review] `syn-ann-10` (dung-canh-xe, syn-05): status: review ≠ converted; target_class: ∅ ≠ person
+
+**Ví dụ baseline lệch kỳ vọng** (tối đa 8)
+
+- `ann-1794201` (xe-buyt): status: converted ≠ blocked; target_class: car ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-1335681` (xe-2-banh): status: converted ≠ blocked; target_class: cyclist ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-1767412` (xe-2-banh): status: converted ≠ blocked; target_class: cyclist ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-900100182923` (crowd): ignore: false ≠ true
+- `ann-128370` (xe-2-banh): status: converted ≠ blocked; target_class: cyclist ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-267019` (xe-2-banh): status: converted ≠ blocked; target_class: cyclist ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-396321` (xe-tai): status: converted ≠ blocked; target_class: car ≠ ∅; có box nhưng kỳ vọng không có box
+- `ann-1236007` (nguoi-xe2banh): ignore: false ≠ true
+
+Ảnh chồng box: `evidence/overlays/` (chỉ ảnh có `share_allowed=yes`). Số liệu đầy đủ: `outputs/metrics.json`.
 <!-- AUTO-RESULTS:END -->
 
 ### Phân tích lỗi và bước tiếp theo
@@ -100,7 +183,15 @@ _(Chưa chạy. `scripts/05_evaluate.py` sẽ tự điền phần này.)_
 2. Để người xem xử lý hàng `review`, chỉ tốn công cho ca không chắc.
 3. Đo tỷ lệ `review` thực sự là `person` trên các ca thật để chỉnh ngưỡng (phiên bản v2, không sửa v1).
 
-**Ca thật lệch kỳ vọng.** TODO: sau khi chạy, chọn ít nhất một dòng trong danh sách "Các ca proposed lệch kỳ vọng" ở trên. Mở ảnh `evidence/overlays/case_*` tương ứng, rồi viết 3–4 câu: chuyện gì xảy ra, quy tắc nào gây ra, sửa thế nào.
+**Tổng quan ca lệch.** Proposed khớp 36/44 ca biên (baseline 9/44). Có 8 ca proposed lệch kỳ vọng: 5 ca *chuyển sang review* và 3 ca *ra nhãn sai*.
+- 5 ca review là lỗi an toàn nhưng tốn công người xem. Gồm 3 xe `truck` (`ann-396321`, `ann-1369721`, `ann-2052814`): người xem nhìn ảnh phân biệt được xe tải nặng hay pickup, còn bộ chuyển đổi chỉ đọc nhãn nguồn nên luôn chuyển `review` (G6). Thêm 2 ca người có box chồng lên xe hai bánh mà không ngồi trên xe: người trượt ván `ann-201781` và ca tự tạo `syn-ann-10` (G5).
+- 3 ca ra nhãn sai được phân tích dưới đây.
+
+**Ca sai 1: `ann-190818` (loại `nguoi-xe2banh`, ảnh `coco-000000050145`).** Ảnh chụp một người đàn ông đứng thẳng, chân chạm đất, một tay giữ chiếc xe đạp. Người xem xác định đây là `person` (G5). Proposed lại coi là người lái: nhãn bị đưa sang `blocked` và gộp vào box `cyclist` của xe đạp. Hậu quả là mất một nhãn `person` đúng và sinh thêm một `cyclist` sai; baseline tình cờ đúng ở ca này. Nguyên nhân: quy tắc người lái (mục 5 của guideline) thuần hình học, mà người đứng sát và giữ xe thỏa cả ba điều kiện (phủ ≥30% box xe, tâm nằm trong bề ngang xe, đầu cao hơn xe). Đây là lỗi tự tin, nguy hiểm hơn `review`. Hướng sửa v2: dùng keypoint COCO để xét hông và chân so với yên xe; khi chân chạm đất cạnh bánh xe thì chuyển `review` thay vì gộp. Ảnh chồng box của ca này không đưa vào repo vì ảnh gốc theo giấy phép ND; bản xem riêng nằm ở `work/overlays_private/`.
+
+**Ca sai 2: `ann-497052` (loại `nho`, ảnh `coco-000000562818`, người trượt tuyết ở xa).** Box nguồn cao dưới 10 px nên kỳ vọng là `ignore=true` (G3), nhưng proposed để `ignore=false`. Nguyên nhân: ngưỡng G3 được so *sau* bước quy đổi tọa độ làm tròn ra ngoài (floor/ceil), nên box cao khoảng 9 px bị nới thành 10–11 px và vượt ngưỡng. Đây là lỗi do hai quy tắc tương tác, không lộ ra khi test từng quy tắc riêng lẻ. Hướng sửa v2: so ngưỡng trên chiều cao gốc `h` của nhãn nguồn, hoặc ghi rõ trong guideline rằng ngưỡng áp cho box sau làm tròn.
+
+**Ca sai 3: `ann-1236007`, lỗi nằm ở chính bộ kỳ vọng.** Người đứng sau dãy xe đạp ở Paris cao khoảng 57 px và không phải đám đông, nhưng kỳ vọng lại ghi `ignore=true` do người chấm gõ nhầm khi điền. Ca `ann-2052814` cũng bị ghi nhầm `ignore=true` theo cách tương tự. Vì kỳ vọng đã được chốt (`edge_cases/LOCK.txt`, commit `73a3911`) trước khi chạy so sánh, hai ca này được giữ nguyên, không sửa sau khi xem kết quả. Nếu bỏ lỗi điền ở `ann-1236007`, proposed đạt 37/44. Bài học: bộ kỳ vọng cũng cần một người thứ hai kiểm tra chéo trước khi chốt.
 
 **Bước tiếp theo:**
 - Nhập `outputs/proposed_coco.json` vào CVAT để kiểm thêm bằng mắt.
@@ -111,8 +202,8 @@ _(Chưa chạy. `scripts/05_evaluate.py` sẽ tự điền phần này.)_
 ### Demo và đóng góp
 
 - **Đóng góp:** làm cá nhân. Nguyễn Thái Dương làm toàn bộ: guideline v1, bộ chuyển đổi, chọn và điền kết quả kỳ vọng cho ca biên, kiểm quyền dữ liệu, đánh giá và báo cáo. Có dùng coding agent hỗ trợ viết mã; mọi quy tắc và phép đo được học viên tự giải thích khi demo.
-- **Bước demo:** chạy lại `04_convert.py` + `05_evaluate.py`; mở `evidence/overlays/case_nguoi-lai_syn-ann-07_syn-04.jpg` để so baseline với proposed; giải thích ca sai `syn-ann-10`.
+- **Bước demo:** chạy lại `04_convert.py` + `05_evaluate.py` (số liệu phải giống hệt); mở `evidence/overlays/case_nguoi-lai_syn-ann-07_syn-04.jpg` để so baseline với proposed; giải thích ca sai thật `ann-190818` (quy tắc người lái bị đánh lừa; chỉ mô tả bằng lời vì ảnh gốc giấy phép ND) và lỗi tương tác giữa làm tròn và ngưỡng G3 ở `ann-497052`.
 - **Thử thách bổ sung:**
-  - ablation bỏ từng quy tắc (bảng trong phần kết quả);
+  - ablation bỏ từng quy tắc (bảng trong phần kết quả): quy tắc người lái đóng góp nhiều nhất (bỏ đi còn 28/44), sau đó là truck/bus (30/44), crowd (31/44), box nhỏ (32/44) và cắt biên (34/44); mọi quy tắc đều có ích;
   - kiểm tra chuyển đổi hai chiều xyxy ↔ COCO ↔ YOLO (`outputs/roundtrip.json`);
-  - xuất COCO JSON để nhập CVAT. TODO: nếu đã nhập thử vào CVAT, thêm ảnh chụp màn hình vào `evidence/` và ghi một dòng kết quả ở đây.
+  - xuất COCO JSON (`outputs/proposed_coco.json`) để nhập CVAT; chưa nhập thử trong buổi lab.

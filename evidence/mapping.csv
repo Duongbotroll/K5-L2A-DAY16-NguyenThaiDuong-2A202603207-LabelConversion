@@ -1,1 +1,14 @@
 source_class,target_class,action,rule,version
+person,person,converted,Người không ngồi trên xe hai bánh; đám đông -> ignore (G2); cao <10px -> ignore (G3),v1
+person,,blocked,Người ngồi trên xe hai bánh: gộp vào box cyclist của xe (G4),v1
+person,,review,Người chồng lấn xe hai bánh nhưng không đủ điều kiện người lái (G5),v1
+bicycle,cyclist,converted,Xe đạp có người ngồi trên: box = hợp box xe và người (G4),v1
+bicycle,,blocked,Xe đạp không có người: ngoài lớp đích v1 (G8),v1
+bicycle,,review,Đám đông xe đạp: không xác định được người lái (G8),v1
+motorcycle,cyclist,converted,Xe máy có người ngồi trên: box = hợp box xe và người (G4),v1
+motorcycle,,blocked,Xe máy không có người: ngoài lớp đích v1 (G8),v1
+motorcycle,,review,Đám đông xe máy: không xác định được người lái (G8),v1
+car,car,converted,Ô tô con; đám đông -> ignore (G2); cao <10px -> ignore (G3),v1
+truck,,review,COCO truck gộp pickup và xe tải nặng; cần người xem (G6),v1
+bus,,blocked,Xe buýt ngoài lớp đích v1 (G8),v1
+*,,blocked,Mọi lớp nguồn: box rỗng hoặc ngoài ảnh sau khi cắt về biên (G7),v1

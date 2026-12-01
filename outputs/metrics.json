@@ -1,0 +1,651 @@
+{
+ "summary": {
+  "tolerance_px": 1,
+  "methods": {
+   "baseline": {
+    "n_annotations": 515,
+    "status": {
+     "converted": 515
+    },
+    "converted_ignore": 0,
+    "converted_per_class": {
+     "person": 399,
+     "car": 99,
+     "cyclist": 17
+    },
+    "box_errors": {
+     "ngoai_bien_anh": 3,
+     "box_rong": 1
+    },
+    "n_rows_with_box_error": 4,
+    "box_error_examples": [
+     [
+      "syn-ann-01",
+      [
+       "ngoai_bien_anh"
+      ]
+     ],
+     [
+      "syn-ann-02",
+      [
+       "ngoai_bien_anh"
+      ]
+     ],
+     [
+      "syn-ann-03",
+      [
+       "ngoai_bien_anh"
+      ]
+     ],
+     [
+      "syn-ann-04",
+      [
+       "box_rong"
+      ]
+     ]
+    ],
+    "edge_match": [
+     9,
+     44
+    ],
+    "edge_deferred_to_review": 0,
+    "edge_match_by_tag": {
+     "box-rong": [
+      0,
+      1
+     ],
+     "cho-hai-nguoi": [
+      0,
+      3
+     ],
+     "crowd": [
+      0,
+      5
+     ],
+     "dung-canh-xe": [
+      1,
+      2
+     ],
+     "ngoai-anh": [
+      0,
+      1
+     ],
+     "nguoi-lai": [
+      0,
+      2
+     ],
+     "nguoi-xe2banh": [
+      2,
+      4
+     ],
+     "nho": [
+      0,
+      5
+     ],
+     "sat-mep": [
+      5,
+      5
+     ],
+     "toa-do-am": [
+      0,
+      1
+     ],
+     "toa-do-le": [
+      1,
+      1
+     ],
+     "vuot-bien": [
+      0,
+      1
+     ],
+     "xe-2-banh": [
+      0,
+      4
+     ],
+     "xe-buyt": [
+      0,
+      5
+     ],
+     "xe-tai": [
+      0,
+      4
+     ]
+    },
+    "mismatches": [
+     {
+      "annotation_id": "ann-1794201",
+      "sample_id": "coco-000000015440",
+      "case_tag": "xe-buyt",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1335681",
+      "sample_id": "coco-000000065350",
+      "case_tag": "xe-2-banh",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: cyclist ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1767412",
+      "sample_id": "coco-000000065350",
+      "case_tag": "xe-2-banh",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: cyclist ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-900100182923",
+      "sample_id": "coco-000000182923",
+      "case_tag": "crowd",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-128370",
+      "sample_id": "coco-000000184324",
+      "case_tag": "xe-2-banh",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: cyclist ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-267019",
+      "sample_id": "coco-000000184324",
+      "case_tag": "xe-2-banh",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: cyclist ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-396321",
+      "sample_id": "coco-000000184324",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1236007",
+      "sample_id": "coco-000000184324",
+      "case_tag": "nguoi-xe2banh",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-366097",
+      "sample_id": "coco-000000203294",
+      "case_tag": "xe-buyt",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1681505",
+      "sample_id": "coco-000000255917",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-2052814",
+      "sample_id": "coco-000000255917",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-900300255917",
+      "sample_id": "coco-000000255917",
+      "case_tag": "crowd",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-166585",
+      "sample_id": "coco-000000280710",
+      "case_tag": "xe-buyt",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1365301",
+      "sample_id": "coco-000000280710",
+      "case_tag": "xe-buyt",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-196147",
+      "sample_id": "coco-000000394199",
+      "case_tag": "nguoi-xe2banh",
+      "diffs": [
+       "status: converted ≠ review",
+       "target_class: person ≠ ∅"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-900100450399",
+      "sample_id": "coco-000000450399",
+      "case_tag": "crowd",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1369721",
+      "sample_id": "coco-000000477227",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-1371592",
+      "sample_id": "coco-000000477227",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: converted ≠ review",
+       "target_class: car ≠ ∅"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-224396",
+      "sample_id": "coco-000000496597",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-900100504000",
+      "sample_id": "coco-000000504000",
+      "case_tag": "crowd",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-497052",
+      "sample_id": "coco-000000562818",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-2207928",
+      "sample_id": "coco-000000562818",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-01",
+      "sample_id": "syn-01",
+      "case_tag": "vuot-bien",
+      "diffs": [
+       "box lệch 20px > 1px: (600, 200, 660, 240) ≠ (600, 200, 640, 240)"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-02",
+      "sample_id": "syn-02",
+      "case_tag": "toa-do-am",
+      "diffs": [
+       "box lệch 6px > 1px: (-6, 100, 24, 180) ≠ (0, 100, 25, 181)"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-03",
+      "sample_id": "syn-02",
+      "case_tag": "ngoai-anh",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-04",
+      "sample_id": "syn-03",
+      "case_tag": "box-rong",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: person ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-06",
+      "sample_id": "syn-03",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-07",
+      "sample_id": "syn-04",
+      "case_tag": "nguoi-lai",
+      "diffs": [
+       "box lệch 80px > 1px: (200, 250, 320, 350) ≠ (200, 170, 320, 350)"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-08",
+      "sample_id": "syn-04",
+      "case_tag": "nguoi-lai",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: person ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-09",
+      "sample_id": "syn-05",
+      "case_tag": "dung-canh-xe",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: cyclist ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-11",
+      "sample_id": "syn-06",
+      "case_tag": "crowd",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-12",
+      "sample_id": "syn-07",
+      "case_tag": "xe-buyt",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: car ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-13",
+      "sample_id": "syn-08",
+      "case_tag": "cho-hai-nguoi",
+      "diffs": [
+       "box lệch 100px > 1px: (300, 300, 400, 380) ≠ (300, 200, 405, 380)"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-14",
+      "sample_id": "syn-08",
+      "case_tag": "cho-hai-nguoi",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: person ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-15",
+      "sample_id": "syn-08",
+      "case_tag": "cho-hai-nguoi",
+      "diffs": [
+       "status: converted ≠ blocked",
+       "target_class: person ≠ ∅",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": false
+     }
+    ]
+   },
+   "proposed": {
+    "n_annotations": 515,
+    "status": {
+     "converted": 460,
+     "blocked": 38,
+     "review": 17
+    },
+    "converted_ignore": 23,
+    "converted_per_class": {
+     "person": 387,
+     "car": 68,
+     "cyclist": 5
+    },
+    "box_errors": {},
+    "n_rows_with_box_error": 0,
+    "box_error_examples": [],
+    "edge_match": [
+     36,
+     44
+    ],
+    "edge_deferred_to_review": 5,
+    "edge_match_by_tag": {
+     "box-rong": [
+      1,
+      1
+     ],
+     "cho-hai-nguoi": [
+      3,
+      3
+     ],
+     "crowd": [
+      5,
+      5
+     ],
+     "dung-canh-xe": [
+      1,
+      2
+     ],
+     "ngoai-anh": [
+      1,
+      1
+     ],
+     "nguoi-lai": [
+      2,
+      2
+     ],
+     "nguoi-xe2banh": [
+      1,
+      4
+     ],
+     "nho": [
+      4,
+      5
+     ],
+     "sat-mep": [
+      5,
+      5
+     ],
+     "toa-do-am": [
+      1,
+      1
+     ],
+     "toa-do-le": [
+      1,
+      1
+     ],
+     "vuot-bien": [
+      1,
+      1
+     ],
+     "xe-2-banh": [
+      4,
+      4
+     ],
+     "xe-buyt": [
+      5,
+      5
+     ],
+     "xe-tai": [
+      1,
+      4
+     ]
+    },
+    "mismatches": [
+     {
+      "annotation_id": "ann-190818",
+      "sample_id": "coco-000000050145",
+      "case_tag": "nguoi-xe2banh",
+      "diffs": [
+       "status: blocked ≠ converted",
+       "target_class: ∅ ≠ person",
+       "thiếu box"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-201781",
+      "sample_id": "coco-000000065350",
+      "case_tag": "nguoi-xe2banh",
+      "diffs": [
+       "status: review ≠ converted",
+       "target_class: ∅ ≠ person"
+      ],
+      "deferred_to_review": true
+     },
+     {
+      "annotation_id": "ann-396321",
+      "sample_id": "coco-000000184324",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: review ≠ blocked",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": true
+     },
+     {
+      "annotation_id": "ann-1236007",
+      "sample_id": "coco-000000184324",
+      "case_tag": "nguoi-xe2banh",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "ann-2052814",
+      "sample_id": "coco-000000255917",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: review ≠ converted",
+       "target_class: ∅ ≠ car",
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": true
+     },
+     {
+      "annotation_id": "ann-1369721",
+      "sample_id": "coco-000000477227",
+      "case_tag": "xe-tai",
+      "diffs": [
+       "status: review ≠ blocked",
+       "có box nhưng kỳ vọng không có box"
+      ],
+      "deferred_to_review": true
+     },
+     {
+      "annotation_id": "ann-497052",
+      "sample_id": "coco-000000562818",
+      "case_tag": "nho",
+      "diffs": [
+       "ignore: false ≠ true"
+      ],
+      "deferred_to_review": false
+     },
+     {
+      "annotation_id": "syn-ann-10",
+      "sample_id": "syn-05",
+      "case_tag": "dung-canh-xe",
+      "diffs": [
+       "status: review ≠ converted",
+       "target_class: ∅ ≠ person"
+      ],
+      "deferred_to_review": true
+     }
+    ]
+   }
+  }
+ },
+ "ablation": {
+  "full": 36,
+  "without_clip": 34,
+  "without_crowd": 31,
+  "without_tiny": 32,
+  "without_rider": 28,
+  "without_truck_bus": 30,
+  "n_cases": 44
+ },
+ "roundtrip": {
+  "checked": 477,
+  "coco_fail": [],
+  "yolo_fail_gt1px": []
+ },
+ "locked": true
+}

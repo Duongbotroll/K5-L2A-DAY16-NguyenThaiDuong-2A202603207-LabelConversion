@@ -6,7 +6,16 @@ COLORS = {"person": (230, 57, 70), "cyclist": (42, 157, 143), "car": (38, 70, 20
 
 
 def _font(size=14):
-    for name in ("DejaVuSans.ttf", "Arial.ttf"):
+    import os
+    windir = os.environ.get("WINDIR", r"C:\Windows")
+    candidates = [
+        "DejaVuSans.ttf", "arial.ttf",
+        os.path.join(windir, "Fonts", "arial.ttf"),
+        os.path.join(windir, "Fonts", "segoeui.ttf"),
+        os.path.join(windir, "Fonts", "tahoma.ttf"),
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ]
+    for name in candidates:
         try:
             return ImageFont.truetype(name, size)
         except OSError:
